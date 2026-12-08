@@ -1,0 +1,11 @@
+# Blueprint de Render: sitio estático (gratis). También puedes crearlo a mano en el panel:
+# New + > Static Site > repo > Build Command vacío > Publish Directory: .
+services:
+  - type: web
+    name: zonaplay
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /games/*
+        name: Cache-Control
+        value: public, max-age=86400

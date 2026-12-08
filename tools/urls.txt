@@ -1,0 +1,3 @@
+# Una URL de .swf por línea. Opcional: categoría después de la URL.
+# Ejemplo:
+# https://tu-sitio.com/juegos/mi-juego.swf   Accion

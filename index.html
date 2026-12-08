@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZonaPlay</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- Ruffle: emulador de Flash en WebAssembly -->
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🎮 ZonaPlay</div>
+  <nav id="nav">
+    <button data-view="games" class="active">Juegos</button>
+    <button data-view="videos">Videos</button>
+    <button data-view="music">Música</button>
+    <button data-view="favs">Favoritos</button>
+    <button data-view="profile">Perfil</button>
+  </nav>
+</header>
+
+<main>
+  <!-- JUEGOS -->
+  <section id="view-games" class="view active">
+    <div class="toolbar">
+      <input id="game-search" type="search" placeholder="Buscar juegos…">
+      <select id="game-cat"><option value="">Todas las categorías</option></select>
+      <label class="btn">Abrir .swf local<input id="game-file" type="file" accept=".swf" hidden></label>
+    </div>
+    <div id="game-player" class="player-box" hidden>
+      <div class="player-head">
+        <strong id="game-title"></strong>
+        <span>
+          <button id="game-fav" class="btn">☆ Favorito</button>
+          <button id="game-full" class="btn">Pantalla completa</button>
+          <button id="game-close" class="btn">Cerrar</button>
+        </span>
+      </div>
+      <div id="game-stage"></div>
+    </div>
+    <div id="game-grid" class="grid"></div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="view-videos" class="view">
+    <form id="video-form" class="toolbar">
+      <input id="video-q" type="search" placeholder="Busca videos o pega un enlace de YouTube…">
+      <button class="btn primary">Buscar</button>
+    </form>
+    <div id="video-player" class="player-box" hidden>
+      <video id="video" controls playsinline></video>
+      <audio id="video-audio" hidden></audio>
+      <div class="player-head">
+        <strong id="video-title"></strong>
+        <span>
+          <select id="video-quality"></select>
+          <button id="video-fav" class="btn">☆ Favorito</button>
+        </span>
+      </div>
+      <div id="video-channel" class="muted"></div>
+      <details><summary>Descripción</summary><div id="video-desc" class="desc"></div></details>
+    </div>
+    <div id="video-status" class="msg"></div>
+    <div id="video-grid" class="grid"></div>
+  </section>
+
+  <!-- MÚSICA -->
+  <section id="view-music" class="view">
+    <form id="music-form" class="toolbar">
+      <input id="music-q" type="search" placeholder="Busca canciones o artistas…">
+      <button class="btn primary">Buscar</button>
+    </form>
+    <div id="music-status" class="msg"></div>
+    <div id="music-list" class="list"></div>
+  </section>
+
+  <!-- FAVORITOS -->
+  <section id="view-favs" class="view">
+    <h2>Juegos</h2><div id="fav-games" class="grid"></div>
+    <h2>Videos</h2><div id="fav-videos" class="grid"></div>
+    <h2>Música</h2><div id="fav-music" class="list"></div>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="view-profile" class="view">
+    <div class="panel">
+      <h2>Perfil</h2>
+      <p class="muted">Los perfiles viven en este navegador (no hay servidor). Sirven para tener favoritos separados y puedes exportarlos para llevarlos a otro dispositivo.</p>
+      <div class="toolbar">
+        <select id="profile-select"></select>
+        <input id="profile-new" placeholder="Nombre de perfil nuevo">
+        <button id="profile-add" class="btn primary">Crear</button>
+      </div>
+      <div class="toolbar">
+        <button id="profile-export" class="btn">Exportar favoritos</button>
+        <label class="btn">Importar<input id="profile-import" type="file" accept=".json" hidden></label>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Servidor de videos</h2>
+      <p class="muted">Videos y música usan instancias públicas de Piped. Si una deja de funcionar, la página prueba otras sola; también puedes fijar una aquí.</p>
+      <div class="toolbar">
+        <input id="instance-input" placeholder="https://pipedapi.kavin.rocks">
+        <button id="instance-save" class="btn">Guardar</button>
+        <span id="instance-current" class="muted"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mini reproductor de música (siempre visible) -->
+<footer id="player-bar" hidden>
+  <img id="pb-thumb" alt="">
+  <div class="pb-info"><strong id="pb-title"></strong><span id="pb-artist" class="muted"></span></div>
+  <div class="pb-controls">
+    <button id="pb-prev" class="btn">⏮</button>
+    <button id="pb-play" class="btn primary">▶</button>
+    <button id="pb-next" class="btn">⏭</button>
+  </div>
+  <input id="pb-seek" type="range" min="0" max="100" value="0">
+  <button id="pb-fav" class="btn">☆</button>
+  <audio id="audio"></audio>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/games.js"></script>
+<script src="js/videos.js"></script>
+<script src="js/music.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
